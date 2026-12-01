@@ -27,6 +27,7 @@ dependencies {
 intellijPlatform {
     pluginConfiguration {
         name = 'CodeDuel'
+        version = '1.0.2'
         ideaVersion {
             sinceBuild = '253'
         }
