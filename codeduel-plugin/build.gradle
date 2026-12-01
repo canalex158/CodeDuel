@@ -1,6 +1,9 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins { id 'org.jetbrains.intellij.platform' }
+
+version = '1.0.2'
 
 repositories {
     intellijPlatform { defaultRepositories() }
@@ -15,7 +18,7 @@ dependencies {
         if (localIdea) {
             local(localIdea)
         } else {
-            intellijIdea('2025.3.6.2')
+            intellijIdea('2025.3')
         }
         bundledPlugin('com.intellij.java')
         testFramework TestFrameworkType.Platform.INSTANCE
@@ -28,11 +31,15 @@ intellijPlatform {
         name = 'CodeDuel'
         ideaVersion {
             sinceBuild = '253'
-            untilBuild = '253.*'
         }
     }
     pluginVerification {
-        ides { current() }
+        ides {
+            current()
+            ['2025.3', '2026.1', '2026.2', '2026.3'].each { version ->
+                create(IntelliJPlatformType.IntellijIdea, version)
+            }
+        }
     }
     publishing {
         token = providers.environmentVariable('JETBRAINS_MARKETPLACE_TOKEN')

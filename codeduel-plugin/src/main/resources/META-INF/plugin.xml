@@ -11,7 +11,7 @@
         </ul>
         <p>To play online, open the CodeDuel tool window, select <b>Configurar servidor…</b> (Configure server), and enter <code>wss://duel.alexdumitru.es/duel</code>. Both players should use the same server.</p>
     ]]></description>
-    <change-notes><![CDATA[<p>Initial release of CodeDuel with private Java coding duels and automated solution evaluation.</p>]]></change-notes>
+    <change-notes><![CDATA[<p>Updated IntelliJ IDEA compatibility settings for 2025.3 and later.</p>]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.java</depends>
     <extensions defaultExtensionNs="com.intellij">
